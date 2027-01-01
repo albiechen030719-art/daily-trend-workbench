@@ -1,0 +1,51 @@
+[project]
+name = "daily-trend-workbench"
+version = "0.1.0"
+description = "A local, zero-key trend workbench with Muse X imports."
+requires-python = ">=3.11"
+dependencies = [
+    "apscheduler>=3.10,<4",
+    "beautifulsoup4>=4.12,<5",
+    "fastapi>=0.115,<1",
+    "feedparser>=6.0,<7",
+    "httpx>=0.27,<1",
+    "lxml>=5,<8",
+    "mcp>=1.30,<2",
+    "python-dateutil>=2.9,<3",
+    "python-dotenv>=1.0,<2",
+    "python-multipart>=0.0.20,<1",
+    "pyyaml>=6.0,<7",
+    "uvicorn>=0.32,<1",
+    "youtube-transcript-api>=1.2,<2",
+]
+
+[project.scripts]
+workbench = "app.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8,<10",
+    "pytest-asyncio>=0.25,<2",
+    "pytest-cov>=6,<9",
+    "ruff>=0.11,<1",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP", "ASYNC"]
+ignore = ["B008"]

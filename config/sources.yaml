@@ -1,0 +1,55 @@
+# Missing sources are added on startup. Edit existing sources in the API, then sync.
+# Muse imports remain independent of OpenCLI. Enable direct Reddit subreddits below if you configure Reddit OAuth in .env.
+sources:
+  - {id: x-muse-feed, name: "X · Muse", platform: x, category: ai, config: {}}
+  - id: x-opencli-ai
+    name: "X · OpenCLI AI 资讯"
+    platform: x
+    category: ai
+    config:
+      mode: opencli
+      query: 'from:OpenAI OR from:AnthropicAI OR from:GoogleDeepMind OR from:huggingface OR (("Claude Code" OR "AI Agent" OR "OpenAI Codex" OR "AI 工具") min_faves:20 -airdrop -crypto -memecoin)'
+      limit: 20
+  - {id: reddit-muse-feed, name: "Reddit · Muse", platform: reddit, category: ai, config: {mode: muse}}
+
+  # Reddit subreddits via OpenCLI script (top 5 AI/OpenSource communities enabled by default; toggle others in Sources UI).
+  - {id: reddit-localllama, name: r/LocalLLaMA, platform: reddit, category: ai, enabled: true, config: {mode: opencli, subreddit: LocalLLaMA, limit: 15}}
+  - {id: reddit-openai, name: r/OpenAI, platform: reddit, category: ai, enabled: true, config: {mode: opencli, subreddit: OpenAI, limit: 15}}
+  - {id: reddit-claudeai, name: r/ClaudeAI, platform: reddit, category: ai, enabled: true, config: {mode: opencli, subreddit: ClaudeAI, limit: 15}}
+  - {id: reddit-artificial, name: r/artificial, platform: reddit, category: ai, enabled: true, config: {mode: opencli, subreddit: artificial, limit: 15}}
+  - {id: reddit-selfhosted, name: r/selfhosted, platform: reddit, category: opensource, enabled: true, config: {mode: opencli, subreddit: selfhosted, limit: 15}}
+  - {id: reddit-machinelearning, name: r/MachineLearning, platform: reddit, category: ai, enabled: false, config: {mode: opencli, subreddit: MachineLearning, limit: 15}}
+  - {id: reddit-programming, name: r/programming, platform: reddit, category: tech, enabled: false, config: {mode: opencli, subreddit: programming, limit: 15}}
+  - {id: reddit-sideproject, name: r/SideProject, platform: reddit, category: opensource, enabled: false, config: {mode: opencli, subreddit: SideProject, limit: 15}}
+  - {id: reddit-productivity, name: r/productivity, platform: reddit, category: productivity, enabled: false, config: {mode: opencli, subreddit: productivity, limit: 15}}
+  - {id: reddit-macapps, name: r/macapps, platform: reddit, category: productivity, enabled: false, config: {mode: opencli, subreddit: macapps, limit: 15}}
+
+  - {id: yt-fireship, name: Fireship, platform: youtube, category: tech, config: {channel_id: UCsBjURrPoezykLs9EqgamOA}}
+  - {id: yt-two-minute-papers, name: Two Minute Papers, platform: youtube, category: ai, config: {channel_id: UCbfYPyITQ-7l4upoX8nvctg}}
+  - {id: yt-andrej-karpathy, name: Andrej Karpathy, platform: youtube, category: ai, config: {channel_id: UCXUPKJO5MZQN11PqgIvyuvQ}}
+  - {id: yt-ai-explained, name: AI Explained, platform: youtube, category: ai, config: {channel_id: UCNJ1Ymd5yFuUPtn21xtRbbw}}
+  - {id: yt-matthew-berman, name: Matthew Berman, platform: youtube, category: ai, config: {channel_id: UCawZsQWqfGSbCI5yjkdVkTA}}
+  - {id: yt-matt-wolfe, name: Matt Wolfe, platform: youtube, category: productivity, config: {channel_id: UChpleBmo18P08aKCIgti38g}}
+  - {id: yt-theo, name: Theo - t3.gg, platform: youtube, category: tech, config: {channel_id: UCbRP3c757lWg9M-U7TyEkXA}}
+  - {id: yt-networkchuck, name: NetworkChuck, platform: youtube, category: tech, config: {channel_id: UC9x0AN7BWHpCDHSm9NiJFJQ}}
+  - {id: yt-wes-roth, name: Wes Roth, platform: youtube, category: ai, config: {channel_id: UCqcbQf6yw5KzRoDDcZ_wBSw}}
+  - {id: yt-yannic-kilcher, name: Yannic Kilcher, platform: youtube, category: ai, config: {channel_id: UCZHmQk67mSJgfCCTn7xBfew}}
+
+  - {id: hn-front-page, name: Hacker News · Front Page, platform: hackernews, category: tech, config: {feed: front_page}}
+  - {id: hn-show, name: Show HN, platform: hackernews, category: opensource, config: {feed: show_hn}}
+  - {id: github-all, name: GitHub Trending, platform: github, category: opensource, config: {language: ""}}
+  - {id: github-python, name: GitHub · Python, platform: github, category: opensource, config: {language: python}}
+  - {id: github-typescript, name: GitHub · TypeScript, platform: github, category: opensource, config: {language: typescript}}
+  - {id: github-rust, name: GitHub · Rust, platform: github, category: opensource, config: {language: rust}}
+
+  - {id: rss-hugging-face, name: Hugging Face Blog, platform: rss, category: ai, config: {url: "https://huggingface.co/blog/feed.xml"}}
+  - {id: rss-simon-willison, name: Simon Willison, platform: rss, category: ai, config: {url: "https://simonwillison.net/atom/everything/"}}
+  - {id: rss-openai, name: OpenAI News, platform: rss, category: ai, config: {url: "https://openai.com/news/rss.xml"}}
+  - {id: rss-techcrunch-ai, name: TechCrunch AI, platform: rss, category: ai, config: {url: "https://techcrunch.com/category/artificial-intelligence/feed/"}}
+  - {id: rss-verge, name: The Verge, platform: rss, category: tech, config: {url: "https://www.theverge.com/rss/index.xml"}}
+  - {id: rss-ars-technica, name: Ars Technica, platform: rss, category: tech, config: {url: "https://feeds.arstechnica.com/arstechnica/index"}}
+  - {id: rss-product-hunt, name: Product Hunt, platform: rss, category: productivity, config: {url: "https://www.producthunt.com/feed"}}
+  - {id: rss-sspai, name: 少数派, platform: rss, category: productivity, config: {url: "https://sspai.com/feed"}}
+  - {id: rss-macstories, name: MacStories, platform: rss, category: productivity, config: {url: "https://www.macstories.net/feed/"}}
+  - {id: rss-github-blog, name: The GitHub Blog, platform: rss, category: opensource, config: {url: "https://blog.github.com/feed/"}}
+  - {id: rss-ubuntu, name: OMG! Ubuntu, platform: rss, category: opensource, config: {url: "https://www.omgubuntu.co.uk/feed"}}

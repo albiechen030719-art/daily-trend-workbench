@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>每日热点工作台 · Daily Trend Workbench</title>
+    <script>
+      if (localStorage.getItem('workbench-theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230ea5e9'/%3E%3Cpath d='M7 22l6-7 4 4 8-10' stroke='%23ffffff' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='25' cy='9' r='2.5' fill='%23fde047'/%3E%3C/svg%3E" />
+  </head>
+  <body class="antialiased selection:bg-sky-500/20 selection:text-sky-950 dark:selection:bg-sky-400/30 dark:selection:text-sky-50">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
